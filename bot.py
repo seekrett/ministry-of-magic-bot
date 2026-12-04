@@ -1,4 +1,5 @@
 import os
+import random
 import discord
 from discord import app_commands
 from discord.ext import commands
@@ -45,14 +46,47 @@ class WorkoutBot(commands.Bot):
             await db.commit()
         
         # Sync slash commands globally
-        await self.tree.sync()
-        print("Slash commands synced successfully!")
+        synced = await self.tree.sync()
+        print("Synced slash commands:", [command.name for command in synced])
 
 bot = WorkoutBot()
 
 @bot.event
 async def on_ready():
     print(f'Logged in as {bot.user} (ID: {bot.user.id})')
+
+# MARK: - HARRY POTTER COMMANDS
+
+@bot.event
+async def on_message(message):
+    print(f"{message.author} earns 10xp")
+
+@bot.tree.command(name="sort", description="Find out your Hogwarts house!")
+async def sort(interaction: discord.Interaction):
+    houses = ["gryffindor", "hufflepuff", "ravenclaw", "slytherin"]
+
+    # check if the user has already been sorted
+    for role in interaction.user.roles:
+        if role.name in houses:
+            await interaction.response.send_message(
+                f"{interaction.user.mention} you have already been sorted into **{role.name}**!",
+                ephemeral=True
+            )
+            return
+
+    # get a house and its corresponding role
+    your_house = random.choice(houses)
+    house_role = discord.utils.get(interaction.guild.roles, name=your_house)
+
+    # assign role to user and send a message
+    await interaction.user.add_roles(house_role)
+    await interaction.response.send_message(
+        f"{interaction.user.mention} you have been sorted into **{your_house}**!",
+        ephemeral=False
+    )
+
+
+# MARK: - FITNESS COMMANDS
 
 
 # --- COMMAND 1: LOG WORKOUT ---
