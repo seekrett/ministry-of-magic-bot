@@ -5,6 +5,7 @@ from discord import app_commands
 from discord.ext import commands
 import aiosqlite
 from dotenv import load_dotenv
+import data_models as dm
 
 load_dotenv()
 TOKEN = os.getenv('DISCORD_TOKEN')
@@ -22,7 +23,7 @@ INTENSITY_MULTIPLIERS = {
     "high": 1.5
 }
 
-class WorkoutBot(commands.Bot):
+class MinistryOfMagicBot(commands.Bot):
     def __init__(self):
         intents = discord.Intents.default()
         intents.message_content = True 
@@ -49,7 +50,7 @@ class WorkoutBot(commands.Bot):
         synced = await self.tree.sync()
         print("Synced slash commands:", [command.name for command in synced])
 
-bot = WorkoutBot()
+bot = MinistryOfMagicBot()
 
 @bot.event
 async def on_ready():
@@ -57,13 +58,15 @@ async def on_ready():
 
 # MARK: - HARRY POTTER COMMANDS
 
+# TODO: Add XP system for Harry Potter commands
 @bot.event
 async def on_message(message):
     print(f"{message.author} earns 10xp")
 
+# /sort - assign a Hogwarts house to a user
 @bot.tree.command(name="sort", description="Find out your Hogwarts house!")
 async def sort(interaction: discord.Interaction):
-    houses = ["gryffindor", "hufflepuff", "ravenclaw", "slytherin"]
+    houses = dm.houses
 
     # check if the user has already been sorted
     for role in interaction.user.roles:
