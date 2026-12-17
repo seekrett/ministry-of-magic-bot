@@ -1,52 +1,39 @@
-# Discord Bot Setup
+# Ministry of Magic Bot
 
-## Prerequisites
-- Python 3.x installed
-- A Discord bot token inside of .env
+A Discord bot for Hogwarts house sorting and workout tracking.
 
-## 1. Create a Virtual Environment
-It's recommended to work inside a virtual environment to keep dependencies isolated.
+## Requirements
 
-```bash
-python -m venv nameOfEnv
-```
+- Python 3.10 or later
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- A Discord bot token
 
-## 2. Activate the Virtual Environment
+## Setup
 
-**macOS / Linux:**
-```bash
-source nameOfEnv/bin/activate
-```
-
-**Windows:**
-```bash
-nameOfEnv\Scripts\activate
-```
-
-To deactivate at any time:
-```bash
-deactivate
-```
-
-## 3. Install Dependencies
-Run this once after cloning the repo (or whenever `requirements.txt` changes):
+From the project directory, sync the project and its dependencies:
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
-## 4. Set Up Environment Variables
-Create a file named **`.env`** (make sure it starts with a dot) in the project root:
+Create a `.env` file in the project directory and add your bot token:
 
 ```env
 DISCORD_TOKEN=your_token_here
 ```
 
-> ⚠️ Double-check the filename is exactly `.env`, not `env` — the app won't detect it otherwise.
+Keep the token private; `.env` is ignored by Git.
 
-## 5. Run the Bot
+## Run
+
 ```bash
-python bot.py
+uv run ministry-of-magic-bot
 ```
 
-Test on Discord once started succesfully
+Alternatively, run the package as a module:
+
+```bash
+uv run python -m ministry_of_magic_bot
+```
+
+The bot creates `workouts.db` in the current working directory when it starts.

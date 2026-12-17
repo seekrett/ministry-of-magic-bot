@@ -1,3 +1,4 @@
 .env
-workouts.db
+harrypotter.db
 .venv
+__pycache__/
